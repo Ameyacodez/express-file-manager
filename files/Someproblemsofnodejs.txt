@@ -1,0 +1,10 @@
+1. Performance Bottlenecks with CPU-Intensive Tasks 
+Blocking the Event Loop: Node.js operates on a single-threaded event loop. While this is efficient for I/O-bound tasks (like database queries), executing complex, synchronous calculations (e.g., image processing or large data sorting) will block the loop, preventing the server from handling any other incoming requests.
+Solution: Offload heavy computations to Worker Threads or external background processes using the Worker Threads API. 
+2. Scalability and Resource Management
+Single-threaded Limitation: By default, a Node.js process uses only one CPU core. Scaling to utilize modern multi-core processors requires manual implementation of the cluster module or a process manager.
+Memory Constraints: The default heap size (often around 1.4GB) can be insufficient for large-scale applications, leading to "Out of Memory" (OOM) errors if not manually adjusted via the --max-old-space-size flag.
+Garbage Collection Pauses: When approaching heap limits, the V8 engine may spend excessive time on garbage collection, causing noticeable service degradation and slow response times. 
+3. "Callback Hell" and Asynchronous Complexity
+Nested Callbacks: Historically, Node.js relied heavily on callbacks, leading to deeply nested "pyramid of doom" code that is hard to read and debug.
+Solution: Modern Node.js development largely uses Promises and Async/Await, which allow asynchronous code to be written in a sequential, more readable style. 

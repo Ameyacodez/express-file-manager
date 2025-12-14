@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body>
+    <div class="main w-full min-h-screen bg-zinc-900">
+       <div class="min-h-screen bg-zinc-900 text-zinc-100 px-6 py-10">
+
+    <a href="/" class="inline-flex items-center text-blue-400 hover:text-blue-300 mb-8">
+        ← Back to Home
+    </a>
+
+    <div class="max-w-3xl mx-auto bg-zinc-800 rounded-xl shadow-lg p-6">
+
+        <h1 class="text-2xl font-semibold text-blue-400 mb-4 break-all">
+            <%= filename %>
+        </h1>
+
+        <pre class="whitespace-pre-wrap text-zinc-200 bg-zinc-900 rounded-lg p-4 overflow-x-auto leading-relaxed">
+<%= filedata %>
+        </pre>
+
+    </div>
+</div>
+
+
+    </div>
+</body>
+
+</html>
